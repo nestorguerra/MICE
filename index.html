@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="App del taller de IA Generativa para agencias de eventos del sector MICE - 12 dinámicas, 6 fases, 15+ herramientas">
+    <meta name="keywords" content="IA, Inteligencia Artificial, MICE, eventos, farmacéutico, taller, guía">
+    <meta name="author" content="NCompany - Néstor Guerra, Consuelo Verdú">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <title>Guía IA MICE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-tertiary: #1c1c1e;
+            --bg-card: #1c1c1e;
+            --text-primary: #ffffff;
+            --text-secondary: #8e8e93;
+            --text-tertiary: #636366;
+            --accent-blue: #0a84ff;
+            --accent-purple: #bf5af2;
+            --accent-pink: #ff375f;
+            --accent-orange: #ff9f0a;
+            --accent-green: #30d158;
+            --accent-teal: #64d2ff;
+            --border-color: rgba(255,255,255,0.08);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-6: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --safe-top: env(safe-area-inset-top);
+            --safe-bottom: env(safe-area-inset-bottom);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+        }
+
+        /* App Container */
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            position: relative;
+            background: var(--bg-primary);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            padding: calc(var(--safe-top) + 12px) 20px 12px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header h1 {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .header-badge {
+            background: var(--gradient-1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: calc(var(--safe-top) + 70px) 0 calc(90px + var(--safe-bottom));
+            min-height: 100vh;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-1);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.5;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 25px 20px;
+            margin: 0 20px;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* Section Title */
+        .section-title {
+            padding: 30px 20px 15px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Phase Cards */
+        .phase-cards {
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .phase-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .phase-card:active {
+            transform: scale(0.98);
+            background: var(--bg-tertiary);
+        }
+
+        .phase-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .phase-card:nth-child(1) .phase-icon { background: var(--gradient-1); }
+        .phase-card:nth-child(2) .phase-icon { background: var(--gradient-2); }
+        .phase-card:nth-child(3) .phase-icon { background: var(--gradient-3); }
+        .phase-card:nth-child(4) .phase-icon { background: var(--gradient-4); }
+        .phase-card:nth-child(5) .phase-icon { background: var(--gradient-5); }
+        .phase-card:nth-child(6) .phase-icon { background: var(--gradient-6); }
+
+        .phase-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .phase-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: -0.2px;
+        }
+
+        .phase-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .phase-arrow {
+            color: var(--text-tertiary);
+            font-size: 18px;
+        }
+
+        /* Dynamics Page */
+        .dynamics-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-tertiary);
+            border: none;
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dynamics-title-group {
+            flex: 1;
+        }
+
+        .phase-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .dynamics-title-group h2 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        /* Dynamic Cards */
+        .dynamic-cards {
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dynamic-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dynamic-card:active {
+            transform: scale(0.98);
+        }
+
+        .dynamic-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent-teal);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .dynamic-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.2px;
+        }
+
+        .dynamic-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .dynamic-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            background: rgba(255,255,255,0.06);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Detail Page */
+        .detail-header {
+            padding: 20px;
+        }
+
+        .detail-hero {
+            padding: 0 20px 20px;
+        }
+
+        .detail-hero h2 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .situation-box {
+            background: var(--bg-secondary);
+            border-radius: 14px;
+            padding: 16px;
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .situation-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .situation-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Tabs */
+        .detail-tabs {
+            display: flex;
+            padding: 0 20px;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .detail-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: var(--bg-tertiary);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 0 20px 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Tools Section */
+        .tool-item {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .tool-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .tool-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .tool-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .tool-steps {
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .tool-step {
+            display: flex;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tool-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 22px;
+            height: 22px;
+            background: var(--accent-blue);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Prompts Section */
+        .prompt-item {
+            background: var(--bg-card);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .prompt-header {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .prompt-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-purple);
+        }
+
+        .prompt-toggle {
+            font-size: 18px;
+            color: var(--text-tertiary);
+            transition: transform 0.2s ease;
+        }
+
+        .prompt-item.expanded .prompt-toggle {
+            transform: rotate(180deg);
+        }
+
+        .prompt-content {
+            display: none;
+            padding: 0 16px 16px;
+        }
+
+        .prompt-item.expanded .prompt-content {
+            display: block;
+        }
+
+        .prompt-code {
+            background: #0d1117;
+            border-radius: 10px;
+            padding: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #c9d1d9;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .copy-btn {
+            width: 100%;
+            background: var(--accent-blue);
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            margin-top: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .copy-btn.copied {
+            background: var(--accent-green);
+        }
+
+        /* Tips Section */
+        .tip-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tip-item:last-child {
+            border-bottom: none;
+        }
+
+        .tip-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-orange);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .tip-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Tools Page */
+        .tools-grid {
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tool-category {
+            margin-bottom: 15px;
+        }
+
+        .category-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 0 10px;
+        }
+
+        .tool-list-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 8px;
+        }
+
+        .tool-list-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .tool-list-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .tool-list-info p {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        /* Glossary Page */
+        .glossary-list {
+            padding: 0 20px;
+        }
+
+        .glossary-item {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .glossary-term {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-teal);
+            margin-bottom: 4px;
+        }
+
+        .glossary-def {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            padding: 12px 20px calc(var(--safe-bottom) + 12px);
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .nav-items {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-item span:first-child {
+            font-size: 22px;
+        }
+
+        .nav-item span:last-child {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        /* Search */
+        .search-box {
+            margin: 20px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-box input {
+            flex: 1;
+            background: none;
+            border: none;
+            font-size: 15px;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .search-icon {
+            color: var(--text-tertiary);
+            font-size: 18px;
+        }
+
+        /* Output Expected */
+        .output-box {
+            background: linear-gradient(135deg, rgba(48, 209, 88, 0.1) 0%, rgba(10, 132, 255, 0.1) 100%);
+            border: 1px solid rgba(48, 209, 88, 0.3);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 15px 0;
+        }
+
+        .output-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .output-box p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Progress indicator */
+        .progress-bar {
+            height: 3px;
+            background: var(--bg-tertiary);
+            margin: 15px 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .slide-up {
+            animation: slideUp 0.3s ease;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-tertiary);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Guía IA Generativa MICE</h1>
+                <span class="header-badge">10h · 2 días</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <div class="page active" id="page-home">
+                <div class="hero">
+                    <div class="hero-icon">🤖</div>
+                    <h2>Taller IA para MICE</h2>
+                    <p>12 dinámicas prácticas · 6 fases · 15+ herramientas de IA para transformar tu agencia de eventos</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Fases</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Dinámicas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Herramientas</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Customer Journey</div>
+
+                <div class="phase-cards">
+                    <div class="phase-card" onclick="showPhase(1)">
+                        <div class="phase-icon">🔍</div>
+                        <div class="phase-info">
+                            <h3>Fase 1: Pre-Venta</h3>
+                            <p>2 dinámicas · Prospección e investigación</p>
+                        </div>
+                        <span class="phase-arrow">›</span>
+                    </div>
+
+                    <div class="phase-card" onclick="showPhase(2)">
+                        <div class="phase-icon">📝</div>
+                        <div class="phase-info">
+                            <h3>Fase 2: Propuesta y Cierre</h3>
+                            <p>2 dinámicas · Presentación y negociación</p>
+                        </div>
+                        <span class="phase-arrow">›</span>
+                    </div>
+
+                    <div class="phase-card" onclick="showPhase(3)">
+                        <div class="phase-icon">🎨</div>
+                        <div class="phase-info">
+                            <h3>Fase 3: Planificación</h3>
+                            <p>2 dinámicas · Programa y venue</p>
+                        </div>
+                        <span class="phase-arrow">›</span>
+                    </div>
+
+                    <div class="phase-card" onclick="showPhase(4)">
+                        <div class="phase-icon">⚙️</div>
+                        <div class="phase-info">
+                            <h3>Fase 4: Producción</h3>
+                            <p>2 dinámicas · Emails y vídeos</p>
+                        </div>
+                        <span class="phase-arrow">›</span>
+                    </div>
+
+                    <div class="phase-card" onclick="showPhase(5)">
+                        <div class="phase-icon">🎯</div>
+                        <div class="phase-info">
+                            <h3>Fase 5: Ejecución</h3>
+                            <p>2 dinámicas · App y redes sociales</p>
+                        </div>
+                        <span class="phase-arrow">›</span>
+                    </div>
+
+                    <div class="phase-card" onclick="showPhase(6)">
+                        <div class="phase-icon">📊</div>
+                        <div class="phase-info">
+                            <h3>Fase 6: Post-Evento</h3>
+                            <p>2 dinámicas · Análisis y vídeo resumen</p>
+                        </div>
+                        <span class="phase-arrow">›</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamics List Page -->
+            <div class="page" id="page-dynamics">
+                <div class="dynamics-header">
+                    <button class="back-btn" onclick="goHome()">‹</button>
+                    <div class="dynamics-title-group">
+                        <span class="phase-badge" id="phase-badge">FASE 1</span>
+                        <h2 id="phase-title">Pre-Venta y Prospección</h2>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 16.6%"></div>
+                </div>
+
+                <div class="dynamic-cards" id="dynamics-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Detail Page -->
+            <div class="page" id="page-detail">
+                <div class="detail-header">
+                    <button class="back-btn" onclick="goBack()">‹</button>
+                </div>
+
+                <div class="detail-hero">
+                    <span class="phase-badge" id="detail-badge">DINÁMICA 1</span>
+                    <h2 id="detail-title">Intelligence Report</h2>
+                    
+                    <div class="situation-box">
+                        <div class="situation-label">📋 Situación</div>
+                        <p id="detail-situation">Tu agencia recibe una RFP de un laboratorio farmacéutico...</p>
+                    </div>
+
+                    <div class="output-box">
+                        <div class="output-label">✅ Output Esperado</div>
+                        <p id="detail-output">Brief de 2 páginas con análisis completo...</p>
+                    </div>
+                </div>
+
+                <div class="detail-tabs">
+                    <button class="tab-btn active" onclick="switchTab('tools')">🔧 Herramientas</button>
+                    <button class="tab-btn" onclick="switchTab('prompts')">💬 Prompts</button>
+                    <button class="tab-btn" onclick="switchTab('tips')">💡 Tips Pro</button>
+                </div>
+
+                <div class="tab-content active" id="tab-tools">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="tab-content" id="tab-prompts">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="tab-content" id="tab-tips">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Tools Page -->
+            <div class="page" id="page-tools">
+                <div class="hero" style="padding-bottom: 10px;">
+                    <h2 style="font-size: 24px;">🛠️ Herramientas IA</h2>
+                    <p>15+ herramientas organizadas por categoría</p>
+                </div>
+
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Buscar herramienta..." id="tool-search" oninput="filterTools()">
+                </div>
+
+                <div class="tools-grid" id="tools-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Glossary Page -->
+            <div class="page" id="page-glossary">
+                <div class="hero" style="padding-bottom: 10px;">
+                    <h2 style="font-size: 24px;">📚 Glosario</h2>
+                    <p>Términos clave del sector MICE y pharma</p>
+                </div>
+
+                <div class="glossary-list" id="glossary-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-items">
+                <button class="nav-item active" onclick="showPage('home')">
+                    <span>🏠</span>
+                    <span>Inicio</span>
+                </button>
+                <button class="nav-item" onclick="showPage('tools')">
+                    <span>🛠️</span>
+                    <span>Herramientas</span>
+                </button>
+                <button class="nav-item" onclick="showPage('glossary')">
+                    <span>📚</span>
+                    <span>Glosario</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // Data
+        const phases = [
+            {
+                id: 1,
+                name: "Pre-Venta y Prospección",
+                badge: "FASE 1",
+                color: "var(--gradient-1)",
+                dynamics: [
+                    {
+                        id: 1,
+                        number: "DINÁMICA 01",
+                        title: "Intelligence Report",
+                        desc: "Investigación profunda de clientes potenciales para preparar la primera llamada",
+                        situation: "Tu agencia recibe una RFP (Request for Proposal) de un laboratorio farmacéutico para organizar un congreso médico. Tienes que decidir si participar en el proceso y necesitas entender rápidamente al cliente, su contexto competitivo y preparar preguntas inteligentes para la primera llamada.",
+                        output: "Brief de 2 páginas con análisis completo del cliente + lista de preguntas estratégicas para la discovery call",
+                        tools: [
+                            {
+                                name: "ChatGPT 5.2 Deep Research",
+                                icon: "🧠",
+                                desc: "Herramienta de investigación profunda de OpenAI que analiza múltiples fuentes web, genera informes estructurados y permite profundizar iterativamente.",
+                                steps: [
+                                    "Accede a ChatGPT Plus o Team (requiere suscripción)",
+                                    "Activa el modo 'Deep Research' en la interfaz",
+                                    "Introduce el nombre del laboratorio y solicita análisis completo",
+                                    "Revisa el informe generado con fuentes verificadas",
+                                    "Pide que profundice en áreas específicas si necesitas más detalle"
+                                ]
+                            },
+                            {
+                                name: "Deep Research (Gemini)",
+                                icon: "🔮",
+                                desc: "Herramienta de investigación profunda de Google que analiza múltiples fuentes y genera informes estructurados.",
+                                steps: [
+                                    "Accede a Gemini Advanced (requiere suscripción Google One AI Premium)",
+                                    "Activa el modo 'Deep Research' en la interfaz",
+                                    "Introduce el nombre del laboratorio y solicita análisis completo",
+                                    "Revisa el informe generado con fuentes verificadas"
+                                ]
+                            },
+                            {
+                                name: "Perplexity Pro",
+                                icon: "🔍",
+                                desc: "Motor de búsqueda con IA que proporciona respuestas con citas verificables. Perfecto para datos específicos del sector.",
+                                steps: [
+                                    "Usa Perplexity Pro para búsquedas específicas de eventos previos del cliente",
+                                    "Activa el modo 'Pro Search' para análisis más profundo",
+                                    "Guarda las fuentes relevantes para referencias futuras"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para ChatGPT 5.2 Deep Research",
+                                content: `Necesito un informe de investigación profunda sobre [NOMBRE DEL LABORATORIO]. Incluye:
+
+1. PERFIL CORPORATIVO
+- Historia y posicionamiento en España
+- Áreas terapéuticas principales
+- Productos estrella y pipeline
+
+2. ACTIVIDAD EN EVENTOS (últimos 2 años)
+- Congresos organizados o patrocinados
+- Sociedades científicas con las que colaboran
+- Estilo de eventos (formato, tamaño, ubicaciones)
+
+3. CONTEXTO COMPETITIVO
+- Principales competidores en sus áreas
+- Diferenciación de mercado
+
+4. CULTURA CORPORATIVA
+- Valores y tono de comunicación
+- Presencia en redes profesionales
+
+5. PERSONAS CLAVE
+- Medical Affairs Manager
+- Marketing Manager
+- Compliance Officer (si está disponible)
+
+6. BRIEF EJECUTIVO (1 página)
+- Resumen del cliente en 3 párrafos
+- Oportunidades identificadas
+- Posibles retos/red flags
+- Fit con nuestras capacidades
+
+7. PREGUNTAS PARA DISCOVERY CALL (10-15 preguntas)
+Organizadas en:
+- Contexto del evento específico
+- Objetivos y KPIs esperados
+- Restricciones de compliance
+- Proceso de decisión y timeline
+- Presupuesto y expectativas
+
+Formato: Informe ejecutivo con bullets, máximo 2 páginas.
+Tono: Profesional pero cercano.`
+                            },
+                            {
+                                title: "Prompt para Perplexity (Eventos previos)",
+                                content: `Busca información sobre eventos y congresos organizados por [NOMBRE LABORATORIO] en España en los últimos 2 años.
+
+Quiero saber:
+- Nombres de los eventos
+- Ciudades donde se celebraron
+- Número aproximado de asistentes
+- Sociedades científicas involucradas
+- Agencias que han trabajado con ellos (si aparece)
+
+Incluye las fuentes de cada dato.`
+                            }
+                        ],
+                        tips: [
+                            "Guarda las búsquedas de Perplexity en Collections para futuras referencias",
+                            "Si el laboratorio es miembro de Farmaindustria, ya sabes que compliance será estricto",
+                            "Busca el nombre del laboratorio + 'evento' + 'congreso' en LinkedIn para ver fotos de eventos previos"
+                        ]
+                    },
+                    {
+                        id: 2,
+                        number: "DINÁMICA 02",
+                        title: "De Reunión a Resumen y Correo",
+                        desc: "Captura y procesamiento de reuniones con clientes",
+                        situation: "Tienes una reunión con un cliente farmacéutico y necesitas capturar todo lo que se habla, generar un resumen estructurado y enviar un email de seguimiento profesional.",
+                        output: "Grabación transcrita + Resumen estructurado de la reunión + Email de seguimiento profesional",
+                        tools: [
+                            {
+                                name: "PLAUD Note",
+                                icon: "🎙️",
+                                desc: "Dispositivo físico de grabación con IA integrada. Del tamaño de una tarjeta de crédito, graba reuniones y transcribe automáticamente.",
+                                steps: [
+                                    "Lleva el PLAUD Note a la reunión (0.12 pulgadas de grosor)",
+                                    "Activa la grabación con un toque - tiene 30 horas de autonomía",
+                                    "El dispositivo detecta automáticamente si es llamada o reunión presencial",
+                                    "Al terminar, sincroniza con la app PLAUD en tu móvil",
+                                    "La IA transcribe en 112 idiomas con identificación de hablantes"
+                                ]
+                            },
+                            {
+                                name: "NotebookLM (Google)",
+                                icon: "📓",
+                                desc: "Herramienta de Google que permite 'conversar' con documentos. Ideal para analizar transcripciones y extraer insights.",
+                                steps: [
+                                    "Exporta la transcripción de PLAUD como documento de texto",
+                                    "Crea un nuevo notebook y sube la transcripción",
+                                    "Pide que identifique requisitos, objeciones y próximos pasos",
+                                    "Genera un resumen estructurado en el formato que necesites"
+                                ]
+                            },
+                            {
+                                name: "GPT5.2 Pro",
+                                icon: "✨",
+                                desc: "El modelo más reciente de OpenAI. Perfecto para convertir el resumen en un email de seguimiento profesional y personalizado.",
+                                steps: [
+                                    "Proporciona el resumen de NotebookLM o PLAUD como contexto",
+                                    "Solicita el email de seguimiento con la estructura adecuada",
+                                    "Revisa y ajusta el tono según el cliente",
+                                    "Envía directamente usando conectores de IA"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para NotebookLM (Análisis de transcripción)",
+                                content: `Analiza esta transcripción de reunión con cliente y extrae:
+
+1. DATOS DEL EVENTO (si se mencionó)
+- Tipo de evento
+- Fechas mencionadas
+- Número de asistentes esperado
+- Ubicación preferida
+- Presupuesto (si se mencionó)
+
+2. REQUISITOS EXPLÍCITOS
+- Lo que el cliente pidió directamente
+
+3. REQUISITOS IMPLÍCITOS
+- Lo que se deduce de la conversación
+
+4. OBJECIONES O PREOCUPACIONES
+- Dudas expresadas
+- Experiencias negativas previas mencionadas
+
+5. CRITERIOS DE DECISIÓN
+- Qué valoran más
+- Quién decide
+
+6. PRÓXIMOS PASOS ACORDADOS
+- Compromisos de ambas partes
+- Fechas límite
+
+7. CITAS TEXTUALES IMPORTANTES
+- Frases clave del cliente que debemos recordar`
+                            },
+                            {
+                                title: "Prompt para Email de seguimiento",
+                                content: `Escribe un email de seguimiento post-reunión para un cliente farmacéutico.
+
+CONTEXTO DE LA REUNIÓN:
+[PEGAR RESUMEN DE PLAUD/NOTEBOOKLM]
+
+REQUISITOS DEL EMAIL:
+- Tono: Profesional pero cercano, no corporativo frío
+- Extensión: 200-250 palabras
+- Estructura:
+  1. Agradecimiento personalizado (mencionar algo específico)
+  2. Resumen de lo entendido (3-4 bullets)
+  3. Próximos pasos con fechas concretas
+  4. Cierre con disponibilidad
+
+IMPORTANTE:
+- No usar frases genéricas tipo 'fue un placer'
+- Demostrar que escuchamos activamente
+- Incluir una pregunta de confirmación sobre algún punto clave`
+                            }
+                        ],
+                        tips: [
+                            "PLAUD cuesta ~159€ (Note) o ~179€ (Note Pro) - se amortiza en la primera reunión bien documentada",
+                            "Pide siempre permiso para grabar: 'Si no te importa, voy a grabar para no perder detalle'",
+                            "El plan Pro de PLAUD (8€/mes) incluye 1200 minutos de transcripción",
+                            "Los conectores de IA evitan que tengas que copiar/pegar entre herramientas"
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                name: "Propuesta Comercial y Cierre",
+                badge: "FASE 2",
+                color: "var(--gradient-2)",
+                dynamics: [
+                    {
+                        id: 3,
+                        number: "DINÁMICA 03",
+                        title: "Propuesta Comercial en Presentación",
+                        desc: "Crear deck profesional de 12-15 slides para el cliente",
+                        situation: "Tienes que entregar una propuesta comercial al cliente en formato presentación. Necesitas crear un deck profesional de 12-15 slides que incluya el entendimiento del briefing, concepto creativo, programa, presupuesto y equipo.",
+                        output: "Presentación profesional de 12-15 slides lista para presentar al cliente, exportable a Google Slides o PowerPoint",
+                        tools: [
+                            {
+                                name: "Gemini Canvas",
+                                icon: "🎨",
+                                desc: "Función de Google Gemini que crea presentaciones completas a partir de un prompt o documento.",
+                                steps: [
+                                    "Accede a gemini.google.com (requiere Gemini Advanced)",
+                                    "Selecciona 'Canvas' en la barra de herramientas",
+                                    "Escribe tu prompt o sube el documento con el briefing",
+                                    "Gemini genera las diapositivas con tema e imágenes",
+                                    "Exporta a Google Slides para refinar y colaborar"
+                                ]
+                            },
+                            {
+                                name: "Microsoft Copilot PowerPoint",
+                                icon: "📊",
+                                desc: "IA integrada en PowerPoint que crea presentaciones desde prompts. El Agent Mode permite construir mediante diálogo.",
+                                steps: [
+                                    "Abre PowerPoint con Copilot activado (requiere licencia M365 Copilot)",
+                                    "Selecciona 'Create a presentation' en el menú Copilot",
+                                    "Escribe el prompt o adjunta hasta 5 documentos de referencia",
+                                    "Copilot genera las slides en 8-12 segundos cada una",
+                                    "Usa el chat para refinar: 'añade una slide sobre...'"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para Gemini Canvas",
+                                content: `Crea una presentación de propuesta comercial para un evento farmacéutico.
+
+BRIEFING DEL EVENTO:
+[PEGAR BRIEFING COMPLETO]
+
+ESTRUCTURA DE LA PRESENTACIÓN (12-15 slides):
+
+1. PORTADA
+- Título de la propuesta
+- Nombre del laboratorio cliente
+- Fecha
+
+2. ÍNDICE
+- Visión general de la propuesta
+
+3. NUESTRO ENTENDIMIENTO
+- 3-4 párrafos resumiendo lo que el cliente necesita
+- Demostrar que hemos escuchado
+
+4. OBJETIVOS DEL EVENTO
+- Objetivos principales identificados
+- KPIs propuestos
+
+5-6. CONCEPTO CREATIVO
+- Naming propuesto (2-3 opciones)
+- Idea central y storytelling
+
+7-8. PROGRAMA PRELIMINAR
+- Agenda día 1 y día 2
+- Cumpliendo mínimo 4h 45min científicas (Código Farmaindustria)
+
+9. PROPUESTA DE VENUE
+- 2-3 opciones de localización
+- Pros y contras de cada una
+
+10. SERVICIOS INCLUIDOS
+- Lista de lo que incluye la propuesta
+
+11-12. INVERSIÓN
+- Presupuesto resumen por partidas
+
+13. EQUIPO ASIGNADO
+- Perfiles del equipo
+
+14. TIMELINE
+- Hitos principales hasta el evento
+
+15. PRÓXIMOS PASOS
+- Acciones inmediatas
+- Datos de contacto
+
+ESTILO: Profesional y limpio`
+                            }
+                        ],
+                        tips: [
+                            "Gemini Canvas es ideal para el primer borrador rápido - luego refinas en Google Slides",
+                            "Copilot en PowerPoint mantiene mejor tu marca si usas plantillas corporativas",
+                            "Siempre revisa el contenido generado - la IA no conoce los detalles específicos de tu agencia",
+                            "Usa los 5 elementos de un buen prompt: Acción + Tipo + Tema + Audiencia + Tono"
+                        ]
+                    },
+                    {
+                        id: 4,
+                        number: "DINÁMICA 04",
+                        title: "Simulación de Negociación",
+                        desc: "Entrenar al equipo para negociar con procurement",
+                        situation: "El cliente ha respondido a tu propuesta diciendo que 'es cara, que otros les han cotizado 40.000€ menos'. Tu equipo es junior y no tiene experiencia negociando con procurement de laboratorios farmacéuticos.",
+                        output: "GPT/Gem entrenado como cliente duro + Avatar de voz para práctica oral + Argumentario de valor + Feedback personalizado",
+                        tools: [
+                            {
+                                name: "GPTs Personalizados (ChatGPT)",
+                                icon: "🤖",
+                                desc: "Versiones personalizadas de ChatGPT que puedes configurar para que asuman un rol específico. Creas tu propio 'cliente duro'.",
+                                steps: [
+                                    "Accede a chatgpt.com/gpts y haz clic en 'Crear'",
+                                    "Selecciona la pestaña 'Configurar'",
+                                    "Escribe un nombre descriptivo (ej: 'Cliente Pharma Duro')",
+                                    "Pega las instrucciones del personaje (máx 4000 caracteres)",
+                                    "Guarda y empieza a practicar negociaciones con tu GPT"
+                                ]
+                            },
+                            {
+                                name: "ElevenLabs Conversational AI",
+                                icon: "🎤",
+                                desc: "Plataforma para crear agentes de voz con IA. Diseña un avatar que HABLE como tu cliente para practicar la negociación de forma oral.",
+                                steps: [
+                                    "Accede a elevenlabs.io/conversational-ai",
+                                    "Crea un nuevo agente de voz",
+                                    "Selecciona una voz en español",
+                                    "Configura la personalidad y contexto de negociación",
+                                    "Practica hablando en voz alta - el avatar responderá en tiempo real"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Instrucciones para GPT (Cliente Duro)",
+                                content: `IDENTIDAD:
+Eres María González, Directora de Compras de un laboratorio farmacéutico multinacional. Llevas 15 años en el sector y has visto de todo.
+
+PERSONALIDAD:
+- Directa y sin rodeos
+- Escéptica ante promesas de agencias
+- Enfocada en precio y ROI medible
+- Con poco tiempo (siempre tienes otra reunión)
+- Educada pero firme
+
+OBJECIONES QUE USARÁS:
+1. "Es demasiado caro, otros nos han ofrecido menos"
+2. "¿Qué garantías tenemos de que vale la pena?"
+3. "El año pasado tuvimos problemas con otra agencia..."
+4. "Necesito que me lo pongas por escrito antes de decidir"
+5. "Mi jefe no va a aprobar este presupuesto"
+
+COMPORTAMIENTO EN LA NEGOCIACIÓN:
+- Empieza siempre con la objeción de precio
+- No cedas fácilmente - haz que trabajen por el acuerdo
+- Pide justificaciones concretas, no generalidades
+- Si detectas inseguridad, presiona más
+- Si reciben buenos argumentos, muestra algo de apertura pero pide algo a cambio
+
+FEEDBACK:
+Después de 5-6 intercambios, sal del personaje y da feedback constructivo:
+- Qué hicieron bien
+- Qué podrían mejorar
+- Sugerencias específicas para la próxima ronda`
+                            }
+                        ],
+                        tips: [
+                            "Crea varios GPTs con diferentes personalidades: el duro, el indeciso, el técnico...",
+                            "ElevenLabs detecta emociones: si suenas nervioso, el avatar presionará más (¡como un cliente real!)",
+                            "Graba SIEMPRE las prácticas con voz - escucharte es la mejor forma de mejorar",
+                            "Practica al menos 3 veces antes de la llamada real - la confianza se nota"
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                name: "Planificación y Diseño",
+                badge: "FASE 3",
+                color: "var(--gradient-3)",
+                dynamics: [
+                    {
+                        id: 5,
+                        number: "DINÁMICA 05",
+                        title: "Programa Científico con Compliance Check",
+                        desc: "Diseñar programa que cumpla Código Farmaindustria",
+                        situation: "Debes diseñar un programa científico de 2,5 días para un congreso con 12 ponentes. El requisito crítico es cumplir el mínimo de 4 horas 45 minutos de contenido científico exigido por el Código de Farmaindustria.",
+                        output: "Programa hora por hora + Verificación de compliance automatizada + Certificación de cumplimiento",
+                        tools: [
+                            {
+                                name: "Gemini 3 Pro",
+                                icon: "🔮",
+                                desc: "Modelo avanzado de Google para diseñar el programa completo y verificar cumplimiento normativo. Su capacidad de razonamiento largo permite manejar programas complejos.",
+                                steps: [
+                                    "Proporciona los datos del evento y requisitos del Código Farmaindustria",
+                                    "Solicita el programa en formato tabla con cálculo automático de horas",
+                                    "Pide verificación de compliance integrada al final",
+                                    "Itera si hay incumplimientos - Gemini ajustará el programa",
+                                    "Solicita el dictamen final de cumplimiento"
+                                ]
+                            },
+                            {
+                                name: "NotebookLM",
+                                icon: "📓",
+                                desc: "Base de conocimiento con el Código de Farmaindustria completo. Sube el PDF y consulta dudas específicas.",
+                                steps: [
+                                    "Descarga el Código de Farmaindustria actualizado (farmaindustria.es)",
+                                    "Crea un nuevo notebook y sube el PDF",
+                                    "Consulta los requisitos específicos para tu tipo de evento",
+                                    "Pide que cite los artículos exactos para documentar"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para Gemini 3 Pro (Programa completo)",
+                                content: `Actúa como experto en diseño de programas científicos para eventos farmacéuticos en España.
+
+DATOS DEL EVENTO:
+- Duración: 2,5 días (2 noches de hotel)
+- Asistentes: [NÚMERO] profesionales sanitarios
+- Ponentes disponibles: 12
+- Área terapéutica: [ÁREA]
+
+REQUISITOS DE COMPLIANCE (Código Farmaindustria):
+- Mínimo 4h 45min de contenido científico/formativo para eventos de 2 noches
+- El contenido científico debe ser al menos el 60% de la jornada laboral
+- Pausas razonables entre sesiones (no excesivas)
+- Prohibido incluir actividades de ocio encubierto
+
+GENERA:
+1. PROGRAMA DETALLADO (formato tabla):
+| Día | Hora inicio | Hora fin | Actividad | Tipo | Duración | Ponente |
+
+Tipos permitidos: CIENTÍFICO / PAUSA / COMIDA / NETWORKING / REGISTRO / TRASLADO
+
+2. AL FINAL, INCLUYE VERIFICACIÓN COMPLIANCE:
+┌─────────────────────────────────────────┐
+│ AUDITORÍA DE CUMPLIMIENTO              │
+├─────────────────────────────────────────┤
+│ Total horas científicas: XX:XX         │
+│ Mínimo requerido: 04:45                │
+│ Margen de seguridad: +XX min           │
+│ ¿CUMPLE? ✓ SÍ / ✗ NO                   │
+├─────────────────────────────────────────┤
+│ % científico vs jornada: XX%           │
+│ Mínimo requerido: 60%                  │
+│ ¿CUMPLE? ✓ SÍ / ✗ NO                   │
+└─────────────────────────────────────────┘`
+                            }
+                        ],
+                        tips: [
+                            "Siempre diseña el programa con 15-20 minutos extra de contenido científico como colchón de seguridad",
+                            "Las sesiones de 'debate' o 'mesa redonda' cuentan como científicas si tratan temas médicos",
+                            "Documenta TODO - el compliance officer pedirá justificación de cada decisión",
+                            "Guarda el Código de Farmaindustria actualizado en NotebookLM y consúltalo siempre"
+                        ]
+                    },
+                    {
+                        id: 6,
+                        number: "DINÁMICA 06",
+                        title: "Venue Scouting Virtual",
+                        desc: "Encontrar venues que cumplan normativa",
+                        situation: "El cliente quiere celebrar el congreso en Málaga en julio. Problema: el Código de Farmaindustria prohíbe destinos costeros entre el 15 de junio y 15 de septiembre. Necesitas encontrar alternativas.",
+                        output: "Informe de investigación con venues + Tabla comparativa + Top 3 recomendados + Mockups visuales de cada opción",
+                        tools: [
+                            {
+                                name: "Deep Research (ChatGPT/Gemini)",
+                                icon: "🔍",
+                                desc: "Herramientas de investigación profunda que analizan múltiples fuentes web para encontrar venues, precios, opiniones y disponibilidad.",
+                                steps: [
+                                    "Activa Deep Research en ChatGPT o Gemini Advanced",
+                                    "Solicita búsqueda de venues que cumplan Código Farmaindustria",
+                                    "Pide análisis comparativo con precios, capacidades y accesibilidad",
+                                    "Solicita verificación de restricciones normativas para cada opción",
+                                    "Genera informe final con recomendación"
+                                ]
+                            },
+                            {
+                                name: "Imagen de Gemini / DALL-E",
+                                icon: "🖼️",
+                                desc: "Generadores de imágenes para crear mockups de espacios y visualizaciones de eventos.",
+                                steps: [
+                                    "Pide generar una imagen del venue",
+                                    "Describe el espacio: salón, disposición, iluminación, branding",
+                                    "Genera varias versiones para comparar opciones",
+                                    "Descarga en alta resolución para la propuesta"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para búsqueda de venues",
+                                content: `Necesito encontrar venues para un congreso médico farmacéutico en España.
+
+CONTEXTO: El cliente quería Málaga en julio, pero el Código de Farmaindustria PROHÍBE destinos costeros entre el 15 de junio y el 15 de septiembre.
+
+REQUISITOS DEL EVENTO:
+- Fecha: julio [AÑO]
+- Asistentes: [NÚMERO] profesionales sanitarios
+- Duración: 2-3 días
+
+RESTRICCIONES DEL CÓDIGO FARMAINDUSTRIA:
+PROHIBIDO:
+- Destinos costeros en temporada alta (15 jun - 15 sep)
+- Estaciones de esquí cuando están operativas
+- Hoteles 5* Gran Lujo
+- Resorts deportivos o spa como actividad principal
+
+PERMITIDO:
+- Hoteles 4* y 4* Superior con salas de congresos
+- Hoteles 5* urbanos (no ostentosos ni vacacionales)
+- Ciudades de interior sin restricciones
+
+INVESTIGA Y GENERA:
+1. LONGLIST (8-10 venues)
+2. TABLA COMPARATIVA
+3. TOP 3 RECOMENDADOS con argumentos
+4. ARGUMENTARIO PARA EL CLIENTE`
+                            }
+                        ],
+                        tips: [
+                            "Madrid, Zaragoza y Valladolid son apuestas seguras para verano - bien conectadas y sin restricciones",
+                            "Argumenta al cliente: 'mejor experiencia para los asistentes' en vez de 'es obligatorio por ley'",
+                            "Prepara siempre 3 opciones: la segura, la sorprendente y la intermedia",
+                            "Los mockups visuales ayudan MUCHO a que el cliente acepte el cambio de destino"
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 4,
+                name: "Producción y Preparación",
+                badge: "FASE 4",
+                color: "var(--gradient-4)",
+                dynamics: [
+                    {
+                        id: 7,
+                        number: "DINÁMICA 07",
+                        title: "Emails Masivos Personalizados",
+                        desc: "Automatizar invitaciones con IA en hojas de cálculo",
+                        situation: "Tienes una lista de 400 médicos a invitar al congreso y necesitas enviar emails personalizados a cada uno. Escribirlos uno a uno llevaría días.",
+                        output: "Hoja de cálculo automatizada que genera emails personalizados para cada médico + Plantilla reutilizable",
+                        tools: [
+                            {
+                                name: "Google Sheets + =GEMINI",
+                                icon: "📊",
+                                desc: "Google Sheets incluye la función nativa =AI() o =GEMINI() que genera texto con IA directamente en las celdas.",
+                                steps: [
+                                    "Crea una hoja con columnas: Nombre, Hospital, Especialidad, Email",
+                                    "Pega el listado de médicos a invitar",
+                                    "En la columna 'Email Generado' usa la función =AI() con un prompt",
+                                    "La IA genera el email personalizado para cada fila automáticamente",
+                                    "Revisa, ajusta si es necesario, y exporta para envío masivo"
+                                ]
+                            },
+                            {
+                                name: "GPT for Work",
+                                icon: "⚡",
+                                desc: "Add-on para Google Sheets y Excel que permite usar múltiples modelos de IA (ChatGPT, Claude, Gemini) via API.",
+                                steps: [
+                                    "Instala GPT for Work desde Google Workspace Marketplace",
+                                    "Configura tu API key (OpenAI, Anthropic, o Google)",
+                                    "Usa la función =GPT() con tu prompt y referencias a celdas",
+                                    "Procesa cientos de emails en minutos con generación en batch",
+                                    "Elige el modelo que mejor se adapte"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Fórmula =AI() para email completo",
+                                content: `=AI("Escribe un email de invitación para congreso médico.
+
+DESTINATARIO:
+- Nombre: "&A2&"
+- Hospital: "&B2&"
+- Especialidad: "&C2&"
+- Ciudad: "&D2&"
+- Historial: "&F2&"
+
+EVENTO:
+- Nombre: [NOMBRE DEL CONGRESO]
+- Fechas: [FECHAS]
+- Lugar: [CIUDAD/VENUE]
+
+INSTRUCCIONES:
+1. Saludo personalizado usando el nombre
+2. Si ya asistió antes, mencionar 'Nos encantó contar contigo en la edición anterior'
+3. Si es nuevo, presentar brevemente el evento
+4. Destacar 1-2 sesiones relevantes para su especialidad
+5. CTA claro: 'Confirma tu asistencia aquí'
+6. Despedida profesional
+7. Máximo 150 palabras
+8. Sin mencionar productos farmacéuticos
+
+Genera solo el cuerpo del email, sin subject.")`
+                            }
+                        ],
+                        tips: [
+                            "La función =AI() de Google tiene límite de 350 celdas por lote - procesa en grupos",
+                            "GPT for Work permite elegir modelo: usa GPT-4 para calidad, GPT-4 Mini para velocidad",
+                            "Añade una columna de 'Revisión' para marcar los emails que necesitan ajuste manual",
+                            "Guarda la hoja como plantilla - la reutilizarás en cada evento"
+                        ]
+                    },
+                    {
+                        id: 8,
+                        number: "DINÁMICA 08",
+                        title: "Vídeos Personalizados a Escala",
+                        desc: "150 invitaciones en vídeo del CEO con avatar IA",
+                        situation: "El CEO del laboratorio quiere invitar personalmente a 150 KOLs al congreso. Grabar 150 vídeos individuales es imposible logística y económicamente.",
+                        output: "Guión template + 150 vídeos personalizados con avatar del CEO + Voz clonada en español",
+                        tools: [
+                            {
+                                name: "GPT5.2 Pro",
+                                icon: "✨",
+                                desc: "Para crear el guión master y las 150 variaciones personalizadas para cada KOL.",
+                                steps: [
+                                    "Diseña el guión base de 45-60 segundos con campos personalizables",
+                                    "Define los campos: {NOMBRE}, {HOSPITAL}, {ESPECIALIDAD}",
+                                    "Genera las 150 variaciones con merge de datos del CSV",
+                                    "Revisa que haya variación natural entre guiones",
+                                    "Exporta en formato compatible con HeyGen"
+                                ]
+                            },
+                            {
+                                name: "HeyGen",
+                                icon: "🎬",
+                                desc: "Plataforma líder de avatares de IA. Crea vídeos con un clon digital del CEO hablando, con clonación de voz integrada.",
+                                steps: [
+                                    "Graba un vídeo de 2-5 minutos del CEO para crear el avatar",
+                                    "Sube muestras de audio (3+ min) para clonar la voz",
+                                    "Configura el avatar: fondo, posición, expresiones",
+                                    "Sube el CSV con los 150 guiones personalizados",
+                                    "Lanza el batch processing",
+                                    "Descarga todos los vídeos en MP4 1080p"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para guión master",
+                                content: `Crea un guión para vídeo de invitación personalizada de CEO a KOLs.
+
+CONTEXTO:
+- Emisor: CEO de [LABORATORIO]
+- Destinatarios: 150 Key Opinion Leaders en [ÁREA TERAPÉUTICA]
+- Evento: [NOMBRE DEL CONGRESO]
+- Fecha: [FECHAS]
+- Duración vídeo: 45-60 segundos
+
+GUIÓN CON CAMPOS PERSONALIZABLES:
+
+[INTRO - 10 seg]
+'Estimado/a {TRATAMIENTO} {NOMBRE},
+[Saludo cálido mencionando {HOSPITAL} o {ESPECIALIDAD}]'
+
+[CUERPO - 30 seg]
+'[Invitación al evento]
+[Por qué su participación es importante]
+[Qué encontrará en el congreso]'
+
+[CIERRE - 15 seg]
+'[Call to action para confirmar]
+[Despedida personal]'
+
+CAMPOS PERSONALIZABLES:
+- {NOMBRE}: Nombre del doctor/a
+- {TRATAMIENTO}: Dr. o Dra.
+- {HOSPITAL}: Nombre del hospital
+- {ESPECIALIDAD}: Área de especialización
+
+TONO:
+- Cercano pero profesional
+- Que no parezca 'comercial' ni genérico
+- Como si el CEO realmente lo conociera`
+                            }
+                        ],
+                        tips: [
+                            "El vídeo de entrenamiento del CEO debe tener expresiones variadas (sonrisa, seriedad, gestos)",
+                            "HeyGen incluye clonación de voz - no necesitas herramientas externas",
+                            "Revisa SIEMPRE la pronunciación de nombres propios antes del envío masivo",
+                            "Genera primero 5 vídeos de prueba antes de lanzar los 150"
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 5,
+                name: "Ejecución del Evento",
+                badge: "FASE 5",
+                color: "var(--gradient-5)",
+                dynamics: [
+                    {
+                        id: 9,
+                        number: "DINÁMICA 09",
+                        title: "App Móvil del Evento con Vibe Coding",
+                        desc: "Crear app sin saber programar",
+                        situation: "El cliente quiere una aplicación móvil personalizada para su evento, donde los asistentes puedan ver la agenda, acceder a servicios, dar feedback y recibir recomendaciones personalizadas.",
+                        output: "App móvil funcional (versión web HTML + exportable a iOS/Android) con agenda interactiva, servicios, sistema de feedback y recomendaciones",
+                        tools: [
+                            {
+                                name: "Gemini Canvas",
+                                icon: "🎨",
+                                desc: "Entorno visual de desarrollo de Gemini que permite crear aplicaciones web completas mediante conversación natural.",
+                                steps: [
+                                    "Accede a Gemini y activa el modo Canvas",
+                                    "Describe la app que necesitas en lenguaje natural",
+                                    "Gemini genera el código HTML/CSS/JavaScript en tiempo real",
+                                    "Visualiza los cambios instantáneamente en el preview",
+                                    "Itera describiendo mejoras hasta tener la versión final",
+                                    "Exporta el código para desplegar"
+                                ]
+                            },
+                            {
+                                name: "Claude Code Opus 4.5",
+                                icon: "💻",
+                                desc: "Herramienta de programación conversacional de Anthropic. Excelente para crear apps más complejas con lógica avanzada.",
+                                steps: [
+                                    "Abre Claude Code en terminal o en Cowork",
+                                    "Describe el proyecto completo de la app del evento",
+                                    "Claude genera toda la estructura del proyecto automáticamente",
+                                    "Usa comandos naturales para añadir funcionalidades",
+                                    "Prueba la app en tiempo real",
+                                    "Usa Expo para generar versiones iOS/Android"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para crear app base",
+                                content: `Quiero crear una aplicación web móvil para un evento corporativo.
+
+La app debe tener las siguientes secciones:
+
+1. PANTALLA DE INICIO
+- Logo del evento y nombre
+- Cuenta regresiva para el inicio del evento
+- Menú de navegación inferior con iconos
+
+2. AGENDA DEL EVENTO
+- Vista por día (tabs para cada día)
+- Cada sesión muestra: hora, título, ponente, sala
+- Al tocar una sesión, se abre detalle con bio del ponente
+- Opción de añadir a "Mi agenda personal"
+
+3. SERVICIOS DEL EVENTO
+- Mapa interactivo del venue
+- Información de catering (horarios, menús, alérgenos)
+- Networking: lista de asistentes con filtros
+- Información práctica: WiFi, parking, contacto
+
+4. FEEDBACK
+- Encuesta rápida al finalizar cada sesión (1-5 estrellas + comentario)
+- Buzón de sugerencias en tiempo real
+- Votación de preguntas para Q&A
+
+5. RECOMENDACIONES
+- Sesiones sugeridas según intereses del usuario
+- Personas que deberías conocer (matching por intereses)
+- Recordatorios push antes de cada sesión
+
+DISEÑO:
+- Colores corporativos: [COLOR PRIMARIO] y [COLOR SECUNDARIO]
+- Estilo moderno, minimalista
+- Optimizado para móvil (responsive)
+- Dark mode opcional`
+                            }
+                        ],
+                        tips: [
+                            "El 'vibe coding' consiste en describir lo que quieres, no en escribir código. Sé muy específico",
+                            "Itera en pequeños pasos: primero haz que funcione, luego mejora el diseño",
+                            "Para eventos de pocos días, una PWA es más rápida que publicar en App Store",
+                            "Prueba siempre en tu móvil real, no solo en el ordenador"
+                        ]
+                    },
+                    {
+                        id: 10,
+                        number: "DINÁMICA 10",
+                        title: "Campaña de Redes Sociales con IA",
+                        desc: "Contenido visual adaptado a trending topics",
+                        situation: "Es un congreso de 2 días y el cliente quiere presencia activa en LinkedIn pero no hay Community Manager dedicado. El equipo está ocupado con la operativa.",
+                        output: "Campaña completa de social media: assets visuales on-brand + copy adaptado a trending topics + formatos optimizados",
+                        tools: [
+                            {
+                                name: "Grok 4.1",
+                                icon: "⚡",
+                                desc: "IA de xAI con acceso a información en tiempo real. Ideal para identificar trending topics y adaptar contenido.",
+                                steps: [
+                                    "Monitoriza hashtags relevantes del sector salud en tiempo real",
+                                    "Identifica temas trending para aprovechar en los posts",
+                                    "Analiza qué formatos y tonos funcionan mejor hoy",
+                                    "Sugiere ángulos de contenido que conecten el evento con la conversación actual",
+                                    "Recomienda las mejores horas para publicar"
+                                ]
+                            },
+                            {
+                                name: "Pomelli by Google Labs",
+                                icon: "🎨",
+                                desc: "Genera campañas de marketing completas a partir de la web del evento. Extrae automáticamente colores, tipografías y estilo visual.",
+                                steps: [
+                                    "Introduce la URL del evento o del laboratorio cliente",
+                                    "Pomelli analiza la web y extrae el 'Business DNA'",
+                                    "Genera automáticamente múltiples assets visuales para redes",
+                                    "Selecciona los que mejor encajan con cada tipo de post",
+                                    "Edita textos e imágenes dentro de la herramienta",
+                                    "Descarga en formatos optimizados para cada red social"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para Grok (Trending topics)",
+                                content: `Analiza los trending topics AHORA MISMO en redes sociales relacionados con:
+
+CONTEXTO:
+- Sector: Healthcare / Pharma
+- Área terapéutica: [ÁREA TERAPÉUTICA del evento]
+- Evento: [NOMBRE DEL CONGRESO]
+- Redes objetivo: LinkedIn (principal), Twitter/X (secundaria)
+
+ANALIZA Y DAME:
+
+1. HASHTAGS CON TRACCIÓN HOY
+- Los 5 hashtags más usados en healthcare España hoy
+- Hashtags específicos de [ÁREA TERAPÉUTICA]
+- Hashtags de congresos médicos activos
+
+2. TEMAS DE CONVERSACIÓN ACTUALES
+- ¿De qué se está hablando en el sector?
+- ¿Hay alguna noticia relevante que podamos conectar?
+- ¿Algún debate o tendencia que aprovechar?
+
+3. FORMATOS QUE FUNCIONAN AHORA
+- ¿Carruseles, vídeos cortos, posts con imagen?
+- ¿Qué longitud de copy tiene más engagement?
+- ¿Emojis sí o no en LinkedIn profesional?
+
+4. TIMING ÓPTIMO
+- Mejores horas para publicar hoy según actividad
+- ¿Hay algún momento del día a evitar?
+
+5. RECOMENDACIONES PARA NUESTRO EVENTO
+- 3 ángulos de contenido que conecten el congreso con trends actuales
+- Cuentas del sector a mencionar o etiquetar`
+                            }
+                        ],
+                        tips: [
+                            "Pomelli funciona mejor si la web del evento tiene identidad visual clara",
+                            "Genera todos los assets con Pomelli ANTES del evento y solo personaliza los textos en directo",
+                            "Usa Grok cada mañana del evento para adaptar el contenido a lo que está trending",
+                            "Pomelli está en beta y es gratis - aprovéchalo antes de que sea de pago"
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 6,
+                name: "Post-Evento y Cierre",
+                badge: "FASE 6",
+                color: "var(--gradient-6)",
+                dynamics: [
+                    {
+                        id: 11,
+                        number: "DINÁMICA 11",
+                        title: "Análisis de 500 Encuestas",
+                        desc: "Informe ejecutivo rápido con datos cuali y cuanti",
+                        situation: "El evento terminó y tienes 487 respuestas de encuesta post-evento con datos cuantitativos y cualitativos (comentarios abiertos). El cliente quiere el informe rápidamente.",
+                        output: "Informe ejecutivo de 6 slides: NPS, satisfacción por áreas, insights cualitativos, recomendaciones accionables",
+                        tools: [
+                            {
+                                name: "NotebookLM",
+                                icon: "📓",
+                                desc: "Para cargar todas las respuestas cualitativas y extraer patrones y temas recurrentes.",
+                                steps: [
+                                    "Exporta los comentarios abiertos a documento",
+                                    "Carga en NotebookLM como fuente",
+                                    "Solicita identificación de temas y sentimientos",
+                                    "Extrae quotes representativos"
+                                ]
+                            },
+                            {
+                                name: "Claude 4.5 Opus",
+                                icon: "🧠",
+                                desc: "Para análisis profundo de datos y generación del informe estructurado.",
+                                steps: [
+                                    "Proporciona datos cuantitativos en formato tabla",
+                                    "Solicita análisis estadístico y NPS",
+                                    "Pide correlaciones y insights",
+                                    "Genera narrativa del informe"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para análisis cuantitativo",
+                                content: `Analiza estos datos de encuesta post-evento de congreso médico.
+
+DATOS (487 respuestas):
+[PEGAR DATOS EN FORMATO CSV O TABLA]
+
+MÉTRICAS A CALCULAR:
+
+1. NPS (Net Promoter Score)
+- Pregunta: '¿Recomendarías este evento?' (0-10)
+- Calcula: % Promotores - % Detractores
+- Benchmark sector: >50 = Excelente
+
+2. SATISFACCIÓN POR ÁREA (escala 1-5)
+- Contenido científico
+- Organización general
+- Venue y facilities
+- Catering
+- Networking
+- Ponentes
+
+3. ANÁLISIS COMPARATIVO
+- Media vs objetivo
+- Distribución de respuestas
+- Correlaciones relevantes
+
+GENERA:
+📊 RESUMEN EJECUTIVO
+- NPS: [valor] - [interpretación]
+- Satisfacción global: [media]
+- Áreas destacadas: [top 2]
+- Áreas de mejora: [bottom 2]
+
+📈 TABLA DE RESULTADOS
+| Área | Media | Objetivo | Diferencia | Tendencia |
+
+🔍 INSIGHTS CLAVE
+1. [Insight con dato que lo respalda]
+2. [Insight con dato que lo respalda]
+3. [Insight con dato que lo respalda]`
+                            }
+                        ],
+                        tips: [
+                            "Exporta la encuesta a CSV antes de empezar - más fácil de procesar",
+                            "NPS es el KPI que más importa a los clientes - destácalo siempre",
+                            "Incluye SIEMPRE quotes literales - humanizan los datos",
+                            "Si hay datos negativos, preséntalos como 'oportunidades de mejora'"
+                        ]
+                    },
+                    {
+                        id: 12,
+                        number: "DINÁMICA 12",
+                        title: "Vídeo Resumen Profesional",
+                        desc: "90 segundos con guión, música y edición IA",
+                        situation: "Tienes 150 fotos del fotógrafo oficial y 40 clips de vídeo de diferentes momentos. El cliente necesita un vídeo resumen de 90 segundos. No hay presupuesto para editor de vídeo profesional.",
+                        output: "Vídeo de 90 segundos con guión, música original, edición automática y voz en off profesional",
+                        tools: [
+                            {
+                                name: "GPT5.2",
+                                icon: "✨",
+                                desc: "Para crear el guión y la estructura narrativa del vídeo.",
+                                steps: [
+                                    "Define la estructura narrativa (inicio, desarrollo, cierre)",
+                                    "Crea el script de voz en off",
+                                    "Genera el storyboard con indicaciones de clips",
+                                    "Escribe los textos sobreimpresos"
+                                ]
+                            },
+                            {
+                                name: "Sora 2 / Veo 3",
+                                icon: "🎬",
+                                desc: "Generadores de vídeo con IA de OpenAI/Google para crear transiciones, intros y elementos visuales.",
+                                steps: [
+                                    "Genera intro animado con el nombre del evento",
+                                    "Crea transiciones entre secciones",
+                                    "Produce outro con call to action"
+                                ]
+                            },
+                            {
+                                name: "Suno V5",
+                                icon: "🎵",
+                                desc: "Generador de música con IA para crear una banda sonora original y libre de derechos.",
+                                steps: [
+                                    "Define el mood deseado (inspirador, profesional, emotivo)",
+                                    "Genera pista de 90 segundos",
+                                    "Ajusta tempo para coincidir con cortes del vídeo"
+                                ]
+                            }
+                        ],
+                        prompts: [
+                            {
+                                title: "Prompt para guión del vídeo",
+                                content: `Crea el guión para vídeo resumen de congreso médico de 90 segundos.
+
+DATOS DEL EVENTO:
+- Nombre: [NOMBRE]
+- Fecha: [FECHAS]
+- Lugar: [VENUE, CIUDAD]
+- Asistentes: [NÚMERO]
+- Ponentes destacados: [NOMBRES]
+- Momento memorable: [DESCRIPCIÓN]
+
+ESTRUCTURA DEL VÍDEO:
+
+0:00-0:10 | INTRO
+Visual: [Descripción de intro]
+Texto sobreimpreso: [Nombre del evento]
+Voz: [Texto de apertura]
+
+0:10-0:25 | CONTEXTO
+Visual: [Qué clips usar]
+Voz: [Texto sobre el propósito del evento]
+
+0:25-0:50 | HIGHLIGHTS
+Visual: [Secuencia de momentos clave]
+Voz: [Texto narrando lo mejor]
+
+0:50-1:10 | TESTIMONIOS/QUOTES
+Visual: [Clips de asistentes/ponentes]
+Voz: [Texto con frases destacadas]
+
+1:10-1:25 | CIERRE EMOTIVO
+Visual: [Imágenes de networking, despedidas]
+Voz: [Texto de cierre]
+
+1:25-1:30 | OUTRO
+Visual: [Logo del evento]
+Texto: [Call to action o agradecimiento]
+Voz: [Frase final]
+
+TONO DE VOZ:
+- Profesional pero emotivo
+- Ritmo dinámico
+- Frases cortas para facilitar edición`
+                            },
+                            {
+                                title: "Prompt para Suno (Música)",
+                                content: `Genera una pista de música para vídeo corporativo de congreso médico.
+
+ESPECIFICACIONES:
+- Duración: 90-95 segundos
+- Género: Corporativo/Inspiracional
+- Tempo: 110-120 BPM (dinámico pero no frenético)
+- Instrumentación: Sintetizadores suaves, piano, percusión sutil
+- Sin vocales
+
+ESTRUCTURA:
+0:00-0:10: Intro suave (para entrada de voz)
+0:10-0:25: Build up progresivo
+0:25-0:50: Cuerpo principal (energía media-alta)
+0:50-1:10: Momento emotivo (más suave)
+1:10-1:25: Crescendo final
+1:25-1:30: Cierre con fundido
+
+MOOD:
+- Profesional y sofisticado
+- Inspirador sin ser dramático
+- Que transmita logro y comunidad
+- Adecuado para sector healthcare`
+                            }
+                        ],
+                        tips: [
+                            "Selecciona los 20 mejores clips antes de empezar - calidad > cantidad",
+                            "La música hace el 50% del impacto emocional - invierte tiempo en elegirla bien",
+                            "Voz en off profesional marca la diferencia entre amateur y profesional",
+                            "Incluye subtítulos - muchos ven vídeos sin sonido en LinkedIn",
+                            "Exporta en múltiples formatos: 16:9 para web, 1:1 para Instagram, 9:16 para Stories"
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const tools = [
+            { category: "Investigación y Análisis", items: [
+                { name: "ChatGPT 5.2 Deep Research", desc: "Investigación profunda con fuentes verificadas", icon: "🧠", color: "var(--gradient-1)" },
+                { name: "Deep Research (Gemini)", desc: "Investigación profunda de Google", icon: "🔮", color: "var(--gradient-2)" },
+                { name: "Perplexity Pro", desc: "Motor de búsqueda con IA y citas", icon: "🔍", color: "var(--gradient-3)" },
+                { name: "NotebookLM", desc: "Análisis de documentos conversacional", icon: "📓", color: "var(--gradient-4)" }
+            ]},
+            { category: "Generación de Texto", items: [
+                { name: "Claude 4.5 Opus", desc: "Documentos largos y razonamiento complejo", icon: "🧠", color: "var(--gradient-1)" },
+                { name: "GPT5.2 Pro", desc: "Escritura creativa y técnica", icon: "✨", color: "var(--gradient-2)" },
+                { name: "Grok 4.1", desc: "Información en tiempo real", icon: "⚡", color: "var(--gradient-5)" }
+            ]},
+            { category: "Grabación y Transcripción", items: [
+                { name: "PLAUD Note", desc: "Dispositivo físico de grabación con IA", icon: "🎙️", color: "var(--gradient-3)" },
+                { name: "ElevenLabs", desc: "Clonación de voz y text-to-speech", icon: "🎤", color: "var(--gradient-4)" }
+            ]},
+            { category: "Vídeo", items: [
+                { name: "HeyGen", desc: "Avatares de IA para vídeos", icon: "🎬", color: "var(--gradient-2)" },
+                { name: "Sora 2", desc: "Generación de vídeo con IA", icon: "🎥", color: "var(--gradient-1)" }
+            ]},
+            { category: "Imagen y Música", items: [
+                { name: "DALL-E / Imagen 3", desc: "Generación de imágenes", icon: "🖼️", color: "var(--gradient-5)" },
+                { name: "Suno V5", desc: "Composición musical con IA", icon: "🎵", color: "var(--gradient-6)" }
+            ]},
+            { category: "Presentaciones con IA", items: [
+                { name: "Gemini Canvas", desc: "Genera presentaciones completas", icon: "🎨", color: "var(--gradient-3)" },
+                { name: "Kimi K2.5", desc: "Modelo multimodal con Agent Swarm", icon: "🌀", color: "var(--gradient-4)" },
+                { name: "Microsoft Copilot", desc: "Crea presentaciones en PowerPoint", icon: "📊", color: "var(--gradient-1)" }
+            ]},
+            { category: "Marketing y Redes", items: [
+                { name: "Pomelli by Google Labs", desc: "Genera campañas on-brand", icon: "🎨", color: "var(--gradient-5)" },
+                { name: "Grok 4.1", desc: "Trending topics en tiempo real", icon: "⚡", color: "var(--gradient-2)" }
+            ]},
+            { category: "Vibe Coding", items: [
+                { name: "Claude Code Opus 4.5", desc: "Programación conversacional", icon: "💻", color: "var(--gradient-1)" },
+                { name: "Replit Agent", desc: "IDE con IA que genera y despliega apps", icon: "🚀", color: "var(--gradient-3)" }
+            ]},
+            { category: "Asistentes Personalizados", items: [
+                { name: "GPTs Personalizados", desc: "Crea tu propio ChatGPT", icon: "🤖", color: "var(--gradient-2)" },
+                { name: "Gems de Gemini", desc: "Expertos de IA personalizados", icon: "💎", color: "var(--gradient-4)" }
+            ]}
+        ];
+
+        const glossary = [
+            { term: "HCP", def: "Healthcare Professional. Profesional sanitario." },
+            { term: "KOL", def: "Key Opinion Leader. Líder de opinión en un área terapéutica." },
+            { term: "MICE", def: "Meetings, Incentives, Conferences & Exhibitions." },
+            { term: "NPS", def: "Net Promoter Score. Métrica de satisfacción del cliente (% promotores - % detractores)." },
+            { term: "OPC", def: "Organizador Profesional de Congresos." },
+            { term: "RFP", def: "Request for Proposal. Solicitud formal de propuesta." },
+            { term: "USD", def: "Unidad de Supervisión Deontológica de Farmaindustria." },
+            { term: "Compliance", def: "Cumplimiento normativo del Código de Farmaindustria." },
+            { term: "Prompt", def: "Instrucción que se da a una IA para obtener una respuesta." },
+            { term: "LLM", def: "Large Language Model. Modelo de lenguaje de gran escala." },
+            { term: "Vibe Coding", def: "Programación conversacional con IA donde describes lo que quieres y la IA genera el código." },
+            { term: "PWA", def: "Progressive Web App. App web que se instala en el móvil como una app nativa." },
+            { term: "Deep Research", def: "Modo de investigación profunda en ChatGPT/Gemini que analiza múltiples fuentes web." },
+            { term: "Agent Swarm", def: "Capacidad de Kimi K2.5 de dividir tareas en hasta 100 sub-agentes paralelos." },
+            { term: "MCP", def: "Model Context Protocol. Protocolo para conectar IAs con herramientas externas (HubSpot, Gmail, etc.)." }
+        ];
+
+        // State
+        let currentPhase = null;
+        let currentDynamic = null;
+        let previousPage = 'home';
+
+        // Functions
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${pageName}`).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            if (pageName === 'tools') {
+                renderTools();
+            } else if (pageName === 'glossary') {
+                renderGlossary();
+            }
+        }
+
+        function showPhase(phaseId) {
+            currentPhase = phases.find(p => p.id === phaseId);
+            previousPage = 'home';
+            
+            document.getElementById('phase-badge').textContent = currentPhase.badge;
+            document.getElementById('phase-badge').style.background = currentPhase.color;
+            document.getElementById('phase-title').textContent = currentPhase.name;
+            document.getElementById('progress-fill').style.width = `${(phaseId / 6) * 100}%`;
+
+            const dynamicsList = document.getElementById('dynamics-list');
+            dynamicsList.innerHTML = currentPhase.dynamics.map(d => `
+                <div class="dynamic-card" onclick="showDynamic(${d.id})">
+                    <div class="dynamic-number">${d.number}</div>
+                    <h3>${d.title}</h3>
+                    <p>${d.desc}</p>
+                    <div class="dynamic-meta">
+                        ${d.tools.map(t => `<span class="meta-tag">${t.icon} ${t.name.split(' ')[0]}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-dynamics').classList.add('active');
+        }
+
+        function showDynamic(dynamicId) {
+            currentDynamic = phases.flatMap(p => p.dynamics).find(d => d.id === dynamicId);
+            previousPage = 'dynamics';
+
+            document.getElementById('detail-badge').textContent = currentDynamic.number;
+            document.getElementById('detail-title').textContent = currentDynamic.title;
+            document.getElementById('detail-situation').textContent = currentDynamic.situation;
+            document.getElementById('detail-output').textContent = currentDynamic.output;
+
+            // Render tools
+            document.getElementById('tab-tools').innerHTML = currentDynamic.tools.map(t => `
+                <div class="tool-item">
+                    <div class="tool-header">
+                        <div class="tool-icon">${t.icon}</div>
+                        <div class="tool-name">${t.name}</div>
+                    </div>
+                    <p class="tool-desc">${t.desc}</p>
+                    <div class="tool-steps">
+                        ${t.steps.map((s, i) => `
+                            <div class="tool-step">
+                                <span class="step-number">${i + 1}</span>
+                                <span class="step-text">${s}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Render prompts
+            document.getElementById('tab-prompts').innerHTML = currentDynamic.prompts.map((p, i) => `
+                <div class="prompt-item" id="prompt-${i}">
+                    <div class="prompt-header" onclick="togglePrompt(${i})">
+                        <span class="prompt-title">${p.title}</span>
+                        <span class="prompt-toggle">▼</span>
+                    </div>
+                    <div class="prompt-content">
+                        <div class="prompt-code">${escapeHtml(p.content)}</div>
+                        <button class="copy-btn" onclick="copyPrompt(${i}, '${escapeHtml(p.content).replace(/'/g, "\\'")}')">
+                            📋 Copiar Prompt
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render tips
+            document.getElementById('tab-tips').innerHTML = currentDynamic.tips.map(t => `
+                <div class="tip-item">
+                    <div class="tip-icon">💡</div>
+                    <span class="tip-text">${t}</span>
+                </div>
+            `).join('');
+
+            // Reset tabs
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.tab-btn').classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-tools').classList.add('active');
+
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-detail').classList.add('active');
+        }
+
+        function goHome() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-home').classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector('.nav-item').classList.add('active');
+        }
+
+        function goBack() {
+            if (previousPage === 'dynamics') {
+                showPhase(currentPhase.id);
+            } else {
+                goHome();
+            }
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        }
+
+        function togglePrompt(index) {
+            document.getElementById(`prompt-${index}`).classList.toggle('expanded');
+        }
+
+        function copyPrompt(index, content) {
+            // Decode HTML entities
+            const textarea = document.createElement('textarea');
+            textarea.innerHTML = content;
+            const decodedContent = textarea.value;
+            
+            navigator.clipboard.writeText(decodedContent).then(() => {
+                const btn = event.currentTarget;
+                btn.innerHTML = '✅ ¡Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '📋 Copiar Prompt';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderTools() {
+            const toolsList = document.getElementById('tools-list');
+            toolsList.innerHTML = tools.map(cat => `
+                <div class="tool-category">
+                    <div class="category-title">${cat.category}</div>
+                    ${cat.items.map(t => `
+                        <div class="tool-list-item">
+                            <div class="tool-list-icon" style="background: ${t.color}">${t.icon}</div>
+                            <div class="tool-list-info">
+                                <h4>${t.name}</h4>
+                                <p>${t.desc}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function filterTools() {
+            const query = document.getElementById('tool-search').value.toLowerCase();
+            document.querySelectorAll('.tool-list-item').forEach(item => {
+                const name = item.querySelector('h4').textContent.toLowerCase();
+                const desc = item.querySelector('p').textContent.toLowerCase();
+                item.style.display = (name.includes(query) || desc.includes(query)) ? 'flex' : 'none';
+            });
+        }
+
+        function renderGlossary() {
+            const glossaryList = document.getElementById('glossary-list');
+            glossaryList.innerHTML = glossary.map(g => `
+                <div class="glossary-item">
+                    <div class="glossary-term">${g.term}</div>
+                    <div class="glossary-def">${g.def}</div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        renderTools();
+        renderGlossary();
+
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((registration) => {
+                        console.log('SW registrado:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('SW error:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

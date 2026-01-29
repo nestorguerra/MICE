@@ -1,0 +1,28 @@
+{
+  "name": "Guía IA Generativa MICE",
+  "short_name": "Guía IA MICE",
+  "description": "App del taller de IA Generativa para agencias de eventos del sector MICE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "orientation": "portrait",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "business", "productivity"],
+  "lang": "es",
+  "dir": "ltr"
+}
